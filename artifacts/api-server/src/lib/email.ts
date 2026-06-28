@@ -1,42 +1,27 @@
+import { Resend } from "resend";
 import nodemailer from "nodemailer";
 import { logger } from "./logger.js";
 
-function createTransporter() {
-  const user = process.env.EMAIL_USER;
-  const pass = process.env.EMAIL_PASS;
-  const host = process.env.EMAIL_HOST;
-  const port = process.env.EMAIL_PORT ? Number(process.env.EMAIL_PORT) : undefined;
-
-  if (!user || !pass) return null;
-
-  // Custom SMTP host (e.g. SendGrid, Mailgun, etc.)
-  if (host) {
-    return nodemailer.createTransport({
-      host,
-      port: port ?? 587,
-      secure: (port ?? 587) === 465,
-      auth: { user, pass },
-    });
-  }
-
-  // Gmail — use explicit SMTP settings (more reliable than service shorthand)
-  return nodemailer.createTransport({
-    host: "smtp.gmail.com",
-    port: 465,
-    secure: true,
-    auth: { user, pass },
-  });
+function createResend() {
+  const key = process.env.RESEND_API_KEY?.trim();
+  if (!key) return null;
+  return new Resend(key);
 }
 
-export async function sendOtpEmail(
-  toEmail: string,
-  toName: string,
-  otpCode: string,
-): Promise<void> {
-  const transporter = createTransporter();
-  const from = process.env.EMAIL_USER || "noreply@tradershub.com";
+function createSmtpTransporter() {
+  const user = process.env.EMAIL_USER?.trim();
+  const pass = process.env.EMAIL_PASS?.trim().replace(/\s+/g, "");
+  const host = process.env.EMAIL_HOST?.trim();
+  const port = process.env.EMAIL_PORT ? Number(process.env.EMAIL_PORT) : undefined;
+  if (!user || !pass) return null;
+  if (host) {
+    return nodemailer.createTransport({ host, port: port ?? 587, secure: (port ?? 587) === 465, auth: { user, pass } });
+  }
+  return nodemailer.createTransport({ host: "smtp.gmail.com", port: 465, secure: true, auth: { user, pass } });
+}
 
-  const html = `
+function buildHtml(toEmail: string, toName: string, otpCode: string): string {
+  return `
     <div style="font-family:'IBM Plex Sans',Arial,sans-serif;max-width:480px;margin:0 auto;background:#0d0e12;color:#f0f0f0;border-radius:12px;overflow:hidden;">
       <div style="background:#ff444f;padding:24px 32px;">
         <h1 style="margin:0;font-size:22px;font-weight:700;color:#fff;letter-spacing:-0.5px;">TradersHub</h1>
@@ -56,23 +41,50 @@ export async function sendOtpEmail(
       </div>
     </div>
   `;
+}
 
-  if (!transporter) {
-    logger.warn({ toEmail }, "EMAIL_USER/EMAIL_PASS not configured — OTP not sent via email");
-    return false;
+export async function sendOtpEmail(
+  toEmail: string,
+  toName: string,
+  otpCode: string,
+): Promise<boolean> {
+  const html = buildHtml(toEmail, toName, otpCode);
+  const subject = `${otpCode} — Your TradersHub verification code`;
+
+  // ── 1. Try Resend first (preferred) ──────────────────────────────────────
+  const resend = createResend();
+  if (resend) {
+    try {
+      const fromEmail = process.env.EMAIL_USER?.trim() || "onboarding@resend.dev";
+      const from = fromEmail.includes("@resend.dev")
+        ? "TradersHub <onboarding@resend.dev>"
+        : `TradersHub <${fromEmail}>`;
+      const { error } = await resend.emails.send({ from, to: toEmail, subject, html });
+      if (error) {
+        logger.error({ error, toEmail }, "Resend API error");
+        return false;
+      }
+      logger.info({ toEmail }, "OTP email sent via Resend");
+      return true;
+    } catch (err) {
+      logger.error({ err, toEmail }, "Resend send failed");
+      return false;
+    }
   }
 
+  // ── 2. Fall back to SMTP (Gmail / custom) ────────────────────────────────
+  const transporter = createSmtpTransporter();
+  if (!transporter) {
+    logger.warn({ toEmail }, "No email service configured (set RESEND_API_KEY or EMAIL_USER+EMAIL_PASS)");
+    return false;
+  }
+  const from = `"TradersHub" <${process.env.EMAIL_USER?.trim()}>`;
   try {
-    await transporter.sendMail({
-      from: `"TradersHub" <${from}>`,
-      to: toEmail,
-      subject: `${otpCode} — Your TradersHub verification code`,
-      html,
-    });
-    logger.info({ toEmail }, "OTP email sent successfully");
+    await transporter.sendMail({ from, to: toEmail, subject, html });
+    logger.info({ toEmail }, "OTP email sent via SMTP");
     return true;
   } catch (err) {
-    logger.error({ err, toEmail }, "Failed to send OTP email — check EMAIL_USER/EMAIL_PASS/EMAIL_HOST credentials");
+    logger.error({ err, toEmail }, "SMTP send failed");
     return false;
   }
 }
