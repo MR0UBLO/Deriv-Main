@@ -1,0 +1,280 @@
+Build a production-grade backend for a fintech trading simulator platform called "Big Profits".
+
+STACK:
+- Node.js
+- TypeScript
+- Express.js
+- PostgreSQL
+- Prisma ORM
+- Socket.IO
+- JWT Authentication
+- Bcrypt Password Hashing
+- Redis Caching
+- Nodemailer
+- Docker Support
+- Swagger API Documentation
+
+ARCHITECTURE:
+Use enterprise architecture:
+
+src/
+  config/
+  controllers/
+  routes/
+  services/
+  repositories/
+  middleware/
+  sockets/
+  jobs/
+  engines/
+  models/
+  utils/
+  types/
+
+DATABASE TABLES:
+
+Users
+- id
+- username
+- email
+- password_hash
+- role
+- created_at
+
+Wallets
+- id
+- user_id
+- balance
+- equity
+- created_at
+
+Transactions
+- id
+- user_id
+- type
+- amount
+- status
+- created_at
+
+Trades
+- id
+- user_id
+- symbol
+- direction
+- entry_price
+- exit_price
+- stake
+- pnl
+- status
+- created_at
+
+Signals
+- id
+- symbol
+- direction
+- confidence
+- timeframe
+- created_at
+
+Markets
+- id
+- symbol
+- current_price
+- trend
+- volatility
+
+Notifications
+- id
+- user_id
+- message
+- read
+
+FEATURES:
+
+AUTHENTICATION:
+- Register
+- Login
+- Refresh tokens
+- JWT
+- Password reset
+- Email verification
+- Role-based permissions
+
+WALLET SYSTEM:
+- Balance tracking
+- Transaction history
+- Deposit records
+- Withdrawal requests
+- Wallet statistics
+
+MARKET ENGINE:
+
+Create a realistic simulated market engine.
+
+Markets:
+- XAUUSD
+- EURUSD
+- GBPUSD
+- USDJPY
+- BTCUSD
+- ETHUSD
+
+Features:
+- OHLC candle generation
+- Trend cycles
+- Volatility spikes
+- Support and resistance simulation
+- Market sessions
+- Random news events
+
+CANDLE ENGINE:
+
+Generate:
+- Open
+- High
+- Low
+- Close
+- Volume
+
+Timeframes:
+- M1
+- M5
+- M15
+- H1
+- H4
+- D1
+
+AI ENGINE:
+
+Build an analysis engine that:
+
+- Analyzes market trends
+- Calculates momentum
+- Calculates volatility
+- Generates BUY/SELL opinions
+- Generates confidence scores
+- Generates risk levels
+- Generates explanations
+
+AI should NEVER guarantee profits.
+
+Example response:
+
+{
+  "symbol":"XAUUSD",
+  "signal":"BUY",
+  "confidence":82,
+  "risk":"MEDIUM",
+  "reason":"Uptrend detected with strong momentum"
+}
+
+TRADING ENGINE:
+
+Features:
+- Open position
+- Close position
+- Calculate PnL
+- Trade history
+- Open positions
+- Portfolio metrics
+
+WEBSOCKET SYSTEM:
+
+Broadcast:
+- Live prices
+- Live candles
+- AI signals
+- User trade updates
+- Notifications
+
+SOCKET EVENTS:
+price-update
+candle-update
+signal-update
+wallet-update
+trade-update
+
+M-PESA INTEGRATION SUPPORT:
+
+Create service structure for:
+- STK Push requests
+- Callback handling
+- Transaction validation
+- Wallet crediting
+
+Environment variables:
+
+MPESA_CONSUMER_KEY
+MPESA_CONSUMER_SECRET
+MPESA_PASSKEY
+MPESA_SHORTCODE
+
+EMAIL SYSTEM:
+
+- Welcome emails
+- Verification emails
+- Deposit notifications
+- Withdrawal notifications
+- Security alerts
+
+ADMIN DASHBOARD API:
+
+Endpoints:
+- User statistics
+- Market statistics
+- Wallet statistics
+- Deposit statistics
+- Withdrawal statistics
+- AI performance statistics
+
+SECURITY:
+
+- Rate limiting
+- Helmet
+- Input validation
+- Audit logs
+- JWT auth
+- CSRF protection
+
+JOBS:
+
+Background jobs:
+- Market generation
+- Candle generation
+- Signal generation
+- Notification dispatching
+
+API ENDPOINTS:
+
+/auth/register
+/auth/login
+/auth/profile
+
+/wallet/balance
+/wallet/history
+
+/trade/open
+/trade/close
+/trade/history
+
+/market/list
+/market/candles
+
+/ai/signals
+
+/admin/stats
+
+CODE REQUIREMENTS:
+
+- TypeScript everywhere
+- Clean architecture
+- Dependency injection
+- Prisma migrations
+- Error handling
+- Logging
+- Swagger docs
+- Unit tests
+- Docker configuration
+
+OUTPUT:
+Generate a complete production-ready backend codebase with all folders, services, routes, controllers, Prisma schema, WebSocket implementation, market simulation engine, AI analysis engine, wallet engine, authentication system, and API documentation.
