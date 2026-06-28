@@ -8,7 +8,7 @@ import { sendOtpEmail } from "../lib/email.js";
 
 const router = Router();
 
-const EMAIL_ENABLED = !!(process.env.EMAIL_USER && process.env.EMAIL_PASS);
+const EMAIL_ENABLED = false; // OTP shown on screen
 
 function generateOtp(): string {
   return String(Math.floor(100000 + Math.random() * 900000));
