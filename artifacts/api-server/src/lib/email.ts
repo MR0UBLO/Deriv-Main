@@ -19,9 +19,11 @@ function createTransporter() {
     });
   }
 
-  // Default: Gmail via service shorthand
+  // Gmail — use explicit SMTP settings (more reliable than service shorthand)
   return nodemailer.createTransport({
-    service: "gmail",
+    host: "smtp.gmail.com",
+    port: 465,
+    secure: true,
     auth: { user, pass },
   });
 }
