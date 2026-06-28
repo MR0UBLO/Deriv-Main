@@ -1,0 +1,241 @@
+IMPORTANT: MODIFY ONLY THE FEATURES DESCRIBED BELOW. DO NOT CHANGE, DELETE, REDESIGN, OR BREAK ANY OTHER PART OF THE WEBSITE. KEEP ALL EXISTING PAGES, COLORS, LAYOUTS, AUTHENTICATION, DATABASE STRUCTURE, ADMIN PANEL, WALLET SYSTEM, DEPOSIT SYSTEM, AND OTHER FEATURES EXACTLY AS THEY ARE UNLESS A CHANGE IS REQUIRED TO IMPLEMENT THE FEATURES BELOW.
+
+=========================
+TRADING SECTION UPGRADE
+=========================
+
+Completely rebuild ONLY the Trade section and the "New Trade" page while preserving the existing navigation and styling.
+
+The trading page must behave like a professional broker interface.
+
+Requirements:
+
+• Integrate a professional TradingView chart.
+• The chart must resize automatically for desktop and mobile.
+• Support all major Forex pairs, cryptocurrencies, indices, commodities and stocks already configured in the project.
+• Allow switching between all supported symbols.
+• Support all TradingView timeframes:
+  - 1s (if supported)
+  - 5s
+  - 15s
+  - 30s
+  - 1m
+  - 3m
+  - 5m
+  - 15m
+  - 30m
+  - 45m
+  - 1H
+  - 2H
+  - 4H
+  - Daily
+  - Weekly
+  - Monthly
+
+The chart must include:
+
+• Live moving simulated candlesticks
+• OHLC values
+• Crosshair
+• Volume
+• Price scale
+• Time scale
+• Fullscreen mode
+• Drawing tools
+• Trend lines
+• Horizontal lines
+• Vertical lines
+• Fibonacci tools
+• Risk reward tool
+• Rectangle tool
+• Brush
+• Arrow tool
+• Text annotations
+• Long and Short position drawing tools
+
+Indicators:
+
+Allow users to add/remove indicators including:
+
+• EMA
+• SMA
+• VWAP
+• RSI
+• MACD
+• Stochastic
+• ATR
+• ADX
+• Bollinger Bands
+• Ichimoku
+• SuperTrend
+• Parabolic SAR
+• Pivot Points
+• Moving Average Ribbon
+• Donchian Channel
+• Keltner Channel
+
+Trading panel:
+
+Place a broker-style order panel beside or below the chart containing:
+
+• Buy
+• Sell
+• Lot size
+• Stop Loss
+• Take Profit
+• Market execution
+• Pending orders (simulation)
+• Margin information
+• Floating P/L
+• Spread
+• Commission
+• Swap
+• Current Bid
+• Current Ask
+
+IMPORTANT:
+
+This website is SIMULATION ONLY.
+
+Orders must NOT connect to any real broker.
+
+Instead:
+
+• Generate simulated market prices that continuously move realistically.
+• Candles should move continuously.
+• Prices should fluctuate realistically.
+• Simulated trades should open and close properly.
+• Profit and loss should update in real time.
+
+=========================
+ACCOUNT SWITCHER
+=========================
+
+Create a professional account selector similar to major brokers.
+
+There must be two account types:
+
+1. REAL ACCOUNT
+
+Features:
+
+• Deposit button
+• Withdrawal button
+• Transaction History
+• Wallet Balance
+• Trading
+• Open Positions
+• Closed Positions
+
+Deposits and withdrawals must continue using the existing system.
+
+2. DEMO ACCOUNT
+
+Features:
+
+• Demo Balance
+• Trading
+• Open Positions
+• Closed Positions
+
+NO Withdraw button.
+
+Replace the Deposit button with:
+
+"Refresh Demo Balance"
+
+Clicking it restores the demo account balance to the configured demo amount.
+
+=========================
+ACCOUNT SWITCHING
+=========================
+
+Create a smooth account switcher.
+
+Requirements:
+
+• One click switching.
+• No page reload.
+• Smooth animation.
+• Current account clearly highlighted.
+• Switching changes:
+
+Wallet
+
+Balance
+
+Positions
+
+History
+
+Orders
+
+Statistics
+
+Trades
+
+Everything related to the selected account.
+
+The Demo and Real accounts must remain completely independent.
+
+Nothing from Demo should affect Real.
+
+Nothing from Real should affect Demo.
+
+=========================
+TRADE EXECUTION
+=========================
+
+The Trade button and New Trade page must work perfectly.
+
+Opening a trade should:
+
+Display it immediately.
+
+Update floating P/L continuously.
+
+Reflect market movement.
+
+Allow editing TP and SL.
+
+Allow closing individually.
+
+Allow closing all.
+
+Move completed trades into History.
+
+=========================
+UI REQUIREMENTS
+=========================
+
+Keep the current design language.
+
+Do NOT redesign unrelated pages.
+
+Do NOT modify authentication.
+
+Do NOT modify deposits.
+
+Do NOT modify withdrawals.
+
+Do NOT modify profile pages.
+
+Do NOT modify admin pages.
+
+Do NOT modify navigation except where required for the account switcher.
+
+The Trade page must look professional, smooth, responsive, and feel similar to modern trading platforms while remaining a simulated trading environment.
+
+=========================
+FINAL REQUIREMENT
+=========================
+
+Before completing, verify that:
+
+• No existing functionality outside this scope has changed.
+• No pages were removed.
+• No existing APIs were broken.
+• No database tables were unnecessarily modified.
+• No existing deposit or withdrawal functionality was altered except where needed to support the Real/Demo account separation.
+
+Only implement the requested changes and leave everything else exactly as it was.

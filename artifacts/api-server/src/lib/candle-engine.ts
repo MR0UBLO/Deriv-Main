@@ -7,16 +7,25 @@ export interface Candle {
   volume: number;
 }
 
-export const TIMEFRAMES = ["M1", "M5", "M15", "H1", "H4", "D1"] as const;
+export const TIMEFRAMES = ["S5", "S15", "S30", "M1", "M3", "M5", "M15", "M30", "M45", "H1", "H2", "H4", "D1", "W1", "MN"] as const;
 export type Timeframe = (typeof TIMEFRAMES)[number];
 
 const TIMEFRAME_MS: Record<Timeframe, number> = {
-  M1: 60_000,
-  M5: 5 * 60_000,
+  S5:  5_000,
+  S15: 15_000,
+  S30: 30_000,
+  M1:  60_000,
+  M3:  3 * 60_000,
+  M5:  5 * 60_000,
   M15: 15 * 60_000,
-  H1: 60 * 60_000,
-  H4: 4 * 60 * 60_000,
-  D1: 24 * 60 * 60_000,
+  M30: 30 * 60_000,
+  M45: 45 * 60_000,
+  H1:  60 * 60_000,
+  H2:  2 * 60 * 60_000,
+  H4:  4 * 60 * 60_000,
+  D1:  24 * 60 * 60_000,
+  W1:  7 * 24 * 60 * 60_000,
+  MN:  30 * 24 * 60 * 60_000,
 };
 
 const MAX_CANDLES = 300;
@@ -26,7 +35,6 @@ interface CandleState {
   history: Candle[];
 }
 
-// symbol -> timeframe -> state
 const store: Record<string, Record<string, CandleState>> = {};
 
 function nowAligned(tfMs: number): number {
@@ -90,11 +98,9 @@ export function tickCandles(symbol: string, price: number): void {
     const alignedNow = nowAligned(tfMs);
 
     if (alignedNow > state.current.time) {
-      // Close current candle, push to history
       state.history.push({ ...state.current });
       if (state.history.length > MAX_CANDLES) state.history.shift();
 
-      // Open new candle
       state.current = {
         time: alignedNow,
         open: price,
