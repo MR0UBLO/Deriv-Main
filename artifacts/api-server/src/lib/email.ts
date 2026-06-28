@@ -55,10 +55,7 @@ export async function sendOtpEmail(
   const resend = createResend();
   if (resend) {
     try {
-      const fromEmail = process.env.EMAIL_USER?.trim() || "onboarding@resend.dev";
-      const from = fromEmail.includes("@resend.dev")
-        ? "TradersHub <onboarding@resend.dev>"
-        : `TradersHub <${fromEmail}>`;
+      const from = "TradersHub <onboarding@resend.dev>";
       const { error } = await resend.emails.send({ from, to: toEmail, subject, html });
       if (error) {
         logger.error({ error, toEmail }, "Resend API error");
