@@ -57,7 +57,7 @@ export async function sendOtpEmail(
 
   if (!transporter) {
     logger.warn({ toEmail }, "EMAIL_USER/EMAIL_PASS not configured — OTP not sent via email");
-    return;
+    return false;
   }
 
   try {
@@ -68,8 +68,9 @@ export async function sendOtpEmail(
       html,
     });
     logger.info({ toEmail }, "OTP email sent successfully");
+    return true;
   } catch (err) {
     logger.error({ err, toEmail }, "Failed to send OTP email — check EMAIL_USER/EMAIL_PASS/EMAIL_HOST credentials");
-    throw err;
+    return false;
   }
 }

@@ -44,28 +44,18 @@ router.post("/register", async (req, res) => {
 
     await db.insert(walletsTable).values({ userId: user.id });
 
-    if (EMAIL_ENABLED) {
-      await sendOtpEmail(email, name, otpCode);
-      logger.info({ email }, "OTP email sent");
-      res.status(201).json({
-        userId: user.id,
-        email: user.email,
-        requiresVerification: true,
-        emailSent: true,
-        message: "Account created. Check your email for the 6-digit code.",
-      });
-    } else {
-      // No email service configured — return OTP in response so it can be shown on screen
-      logger.warn({ email, otpCode }, "EMAIL not configured — returning OTP in response for on-screen display");
-      res.status(201).json({
-        userId: user.id,
-        email: user.email,
-        requiresVerification: true,
-        emailSent: false,
-        devOtp: otpCode, // shown on the verification screen when email is not configured
-        message: "Account created. Enter the verification code shown below.",
-      });
-    }
+    const emailSent = EMAIL_ENABLED ? await sendOtpEmail(email, name, otpCode) : false;
+    logger.info({ email, emailSent }, "Registration OTP");
+    res.status(201).json({
+      userId: user.id,
+      email: user.email,
+      requiresVerification: true,
+      emailSent,
+      ...(!emailSent && { devOtp: otpCode }),
+      message: emailSent
+        ? "Account created. Check your email for the 6-digit verification code."
+        : "Account created. Enter the verification code shown below.",
+    });
   } catch (err) {
     logger.error({ err }, "Register error");
     res.status(500).json({ error: "Internal server error" });
@@ -138,17 +128,14 @@ router.post("/resend-otp", async (req, res) => {
     const otpExpiresAt = new Date(Date.now() + 15 * 60 * 1000);
     await db.update(usersTable).set({ otpCode, otpExpiresAt }).where(eq(usersTable.id, user.id));
 
-    if (EMAIL_ENABLED) {
-      await sendOtpEmail(user.email, user.name, otpCode);
-      res.json({ emailSent: true, message: "New verification code sent to your email." });
-    } else {
-      logger.warn({ email: user.email, otpCode }, "EMAIL not configured — returning new OTP in response");
-      res.json({
-        emailSent: false,
-        devOtp: otpCode,
-        message: "New verification code generated. Use the code shown below.",
-      });
-    }
+    const emailSent = EMAIL_ENABLED ? await sendOtpEmail(user.email, user.name, otpCode) : false;
+    res.json({
+      emailSent,
+      ...(!emailSent && { devOtp: otpCode }),
+      message: emailSent
+        ? "New verification code sent to your email."
+        : "New verification code generated. Use the code shown below.",
+    });
   } catch (err) {
     logger.error({ err }, "Resend OTP error");
     res.status(500).json({ error: "Internal server error" });
@@ -181,24 +168,14 @@ router.post("/login", async (req, res) => {
       const otpExpiresAt = new Date(Date.now() + 15 * 60 * 1000);
       await db.update(usersTable).set({ otpCode, otpExpiresAt }).where(eq(usersTable.id, user.id));
 
-      if (EMAIL_ENABLED) {
-        await sendOtpEmail(user.email, user.name, otpCode);
-        res.status(403).json({
-          error: "Email not verified",
-          userId: user.id,
-          emailSent: true,
-          requiresVerification: true,
-        });
-      } else {
-        logger.warn({ email: user.email, otpCode }, "EMAIL not configured — returning OTP in login response");
-        res.status(403).json({
-          error: "Email not verified",
-          userId: user.id,
-          emailSent: false,
-          devOtp: otpCode,
-          requiresVerification: true,
-        });
-      }
+      const emailSent = EMAIL_ENABLED ? await sendOtpEmail(user.email, user.name, otpCode) : false;
+      res.status(403).json({
+        error: "Email not verified",
+        userId: user.id,
+        emailSent,
+        requiresVerification: true,
+        ...(!emailSent && { devOtp: otpCode }),
+      });
       return;
     }
 
