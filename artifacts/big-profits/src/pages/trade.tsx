@@ -69,7 +69,7 @@ const dp = (s: string) =>
 const n = (v: unknown): number => { const x = Number(v); return isNaN(x) ? 0 : x; };
 const fmt = (v: unknown, d: number) => n(v).toFixed(d);
 const fmtKes = (v: unknown) =>
-  n(v).toLocaleString("en-KE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  "$" + (n(v) / 130).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 /* ─── Indicator calculations ─────────────────────────────────────────── */
 function calcEMA(data: number[], period: number): (number | null)[] {
@@ -484,10 +484,10 @@ function PnlAnalytics({ trades }: { trades: any[] }) {
         {[
           { label: "Total Trades",   value: stats.totalTrades,                         icon: BarChart3,       color: "text-foreground"  },
           { label: "Win Rate",       value: `${stats.winRate.toFixed(1)}%`,             icon: Trophy,          color: stats.winRate >= 50 ? "text-green-400" : "text-red-400" },
-          { label: "Total P/L",      value: `${stats.totalPL >= 0 ? "+" : ""}${fmtKes(stats.totalPL)} KES`, icon: TrendingUp, color: stats.totalPL >= 0 ? "text-green-400" : "text-red-400" },
+          { label: "Total P/L",      value: `${stats.totalPL >= 0 ? "+" : ""}${fmtKes(stats.totalPL)} USD`, icon: TrendingUp, color: stats.totalPL >= 0 ? "text-green-400" : "text-red-400" },
           { label: "Avg Duration",   value: stats.avgDuration,                          icon: Clock,           color: "text-foreground"  },
-          { label: "Best Trade",     value: `+${fmtKes(stats.bestTrade)} KES`,          icon: ArrowUp,         color: "text-green-400"   },
-          { label: "Worst Trade",    value: `${fmtKes(stats.worstTrade)} KES`,          icon: AlertTriangle,   color: "text-red-400"     },
+          { label: "Best Trade",     value: `+${fmtKes(stats.bestTrade)} USD`,          icon: ArrowUp,         color: "text-green-400"   },
+          { label: "Worst Trade",    value: `${fmtKes(stats.worstTrade)} USD`,          icon: AlertTriangle,   color: "text-red-400"     },
         ].map(({ label, value, icon: Icon, color }) => (
           <div key={label} className="bg-background/40 rounded-xl p-3 space-y-1.5">
             <div className="flex items-center gap-1.5 text-muted-foreground">
@@ -582,7 +582,7 @@ export default function Trade() {
   /* Open trade */
   const handleOpen = () => {
     const numAmt = Number(amount);
-    if (isNaN(numAmt) || numAmt < 100) { toast({ title: "Minimum 100 KES", variant: "destructive" }); return; }
+    if (isNaN(numAmt) || numAmt < 1) { toast({ title: "Minimum $1 USD", variant: "destructive" }); return; }
     const numLot = Number(lotSize);
     if (isNaN(numLot) || numLot <= 0)  { toast({ title: "Invalid lot size", variant: "destructive" }); return; }
     if (!currentPrice)                  { toast({ title: "Price unavailable", variant: "destructive" }); return; }
@@ -595,7 +595,7 @@ export default function Trade() {
       if (numAmt > demoBalance) { toast({ title: "Insufficient demo balance", variant: "destructive" }); return; }
       const trade = openDemoTrade({ symbol, direction, amount: numAmt, lotSize: numLot, entryPrice, stopLoss: slNum, takeProfit: tpNum });
       if (trade) {
-        toast({ title: "✓ Demo trade opened", description: `${direction.toUpperCase()} ${symbol} — ${numAmt.toLocaleString()} KES` });
+        toast({ title: "✓ Demo trade opened", description: `${direction.toUpperCase()} ${symbol} — $${numAmt.toLocaleString()} USD` });
         setActiveTab("positions");
       }
       return;
@@ -607,7 +607,7 @@ export default function Trade() {
 
     createTrade.mutate({ data: payload }, {
       onSuccess: () => {
-        toast({ title: "✓ Trade opened", description: `${direction.toUpperCase()} ${symbol} — ${numAmt.toLocaleString()} KES` });
+        toast({ title: "✓ Trade opened", description: `${direction.toUpperCase()} ${symbol} — $${numAmt.toLocaleString()} USD` });
         queryClient.invalidateQueries({ queryKey: getGetOpenTradesQueryKey() });
         queryClient.invalidateQueries({ queryKey: getGetDashboardSummaryQueryKey() });
         queryClient.invalidateQueries({ queryKey: getGetTradesQueryKey() });
@@ -630,14 +630,14 @@ export default function Trade() {
       const closed = closeDemoTrade(id, closePrice);
       if (closed) {
         const pl = closed.profitLoss ?? 0;
-        toast({ title: "✓ Demo trade closed", description: `P/L: ${pl >= 0 ? "+" : ""}${pl.toFixed(2)} KES` });
+        toast({ title: "✓ Demo trade closed", description: `P/L: ${pl >= 0 ? "+" : ""}$${(Math.abs(pl)/130).toFixed(2)} USD` });
       }
       return;
     }
     closeTrade.mutate({ id }, {
       onSuccess: (data: any) => {
         const pl = data?.profitLoss;
-        toast({ title: "✓ Trade closed", description: pl != null ? `P/L: ${n(pl) >= 0 ? "+" : ""}${n(pl).toFixed(2)} KES` : "Position closed" });
+        toast({ title: "✓ Trade closed", description: pl != null ? `P/L: ${n(pl) >= 0 ? "+" : ""}$${(Math.abs(n(pl))/130).toFixed(2)} USD` : "Position closed" });
         queryClient.invalidateQueries({ queryKey: getGetOpenTradesQueryKey() });
         queryClient.invalidateQueries({ queryKey: getGetDashboardSummaryQueryKey() });
         queryClient.invalidateQueries({ queryKey: getGetTradesQueryKey() });
@@ -831,7 +831,7 @@ export default function Trade() {
 
             {/* Amount */}
             <div className="space-y-1">
-              <label className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">Amount (KES)</label>
+              <label className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">Amount (USD)</label>
               <Input type="number" value={amount} onChange={(e) => setAmount(e.target.value)} className="font-mono text-base h-10 bg-background/60" />
               <div className="grid grid-cols-4 gap-1">
                 {[500, 1000, 2000, 5000].map((a) => (
@@ -858,9 +858,9 @@ export default function Trade() {
             <div className="bg-background/40 rounded-xl px-3 py-2 space-y-1.5 text-xs">
               {[
                 ["Spread",       `${spread.toFixed(decimals + 1)}`],
-                ["Commission",   `${commission.toFixed(2)} KES`],
-                ["Swap",         `${swap.toFixed(4)} KES`],
-                ["Margin req.",  `${margin.toFixed(2)} KES`],
+                ["Commission",   `$${(commission/130).toFixed(2)} USD`],
+                ["Swap",         `$${(swap/130).toFixed(4)} USD`],
+                ["Margin req.",  `$${(margin/130).toFixed(2)} USD`],
               ].map(([k, v]) => (
                 <div key={k} className="flex justify-between">
                   <span className="text-muted-foreground">{k}</span>
@@ -869,7 +869,7 @@ export default function Trade() {
               ))}
               <div className="flex justify-between border-t border-border/40 pt-1.5">
                 <span className="text-muted-foreground">{isDemo ? "Demo Bal." : "Balance"}</span>
-                <span className="font-mono font-semibold">{fmtKes(balance)} KES</span>
+                <span className="font-mono font-semibold">{fmtKes(balance)} USD</span>
               </div>
               {openTrades.length > 0 && (
                 <div className="flex justify-between">
@@ -879,7 +879,7 @@ export default function Trade() {
                     initial={{ opacity: 0.6 }} animate={{ opacity: 1 }}
                     className={`font-mono font-semibold ${totalFloatPL >= 0 ? "text-green-400" : "text-red-400"}`}
                   >
-                    {totalFloatPL >= 0 ? "+" : ""}{fmtKes(totalFloatPL)} KES
+                    {totalFloatPL >= 0 ? "+" : ""}{fmtKes(totalFloatPL)} USD
                   </motion.span>
                 </div>
               )}
@@ -958,7 +958,7 @@ export default function Trade() {
                             </span>
                           </TableCell>
                           <TableCell className="font-mono text-xs text-muted-foreground">{n(trade.lotSize).toFixed(2)}</TableCell>
-                          <TableCell className="font-mono text-xs">{amt.toLocaleString()} KES</TableCell>
+                          <TableCell className="font-mono text-xs">{fmtKes(amt)} USD</TableCell>
                           <TableCell className="font-mono text-xs">{fmt(trade.entryPrice, dp(trade.symbol))}</TableCell>
                           <TableCell className="font-mono text-xs text-muted-foreground">{cur != null ? fmt(cur, dp(trade.symbol)) : "—"}</TableCell>
                           <TableCell className="font-mono text-xs text-red-400">{trade.stopLoss   != null ? fmt(trade.stopLoss,   dp(trade.symbol)) : "—"}</TableCell>
@@ -966,7 +966,7 @@ export default function Trade() {
                           <TableCell className="text-right font-mono font-bold text-sm">
                             <motion.span key={Math.round(floatPL * 100)} initial={{ opacity: 0.6 }} animate={{ opacity: 1 }}
                               className={floatPL >= 0 ? "text-green-400" : "text-red-400"}
-                            >{floatPL >= 0 ? "+" : ""}{fmtKes(floatPL)} KES</motion.span>
+                            >{floatPL >= 0 ? "+" : ""}{fmtKes(floatPL)} USD</motion.span>
                           </TableCell>
                           <TableCell className="text-right">
                             <Button size="sm" variant="outline" onClick={() => handleClose(trade.id)} disabled={!isDemo && closeTrade.isPending}
@@ -1011,13 +1011,13 @@ export default function Trade() {
                               {(trade.direction ?? "buy").toUpperCase()}
                             </span>
                           </TableCell>
-                          <TableCell className="font-mono text-xs">{n(trade.amount).toLocaleString()} KES</TableCell>
+                          <TableCell className="font-mono text-xs">{fmtKes(n(trade.amount))} USD</TableCell>
                           <TableCell className="font-mono text-xs">{fmt(trade.entryPrice, dp(trade.symbol))}</TableCell>
                           <TableCell className="font-mono text-xs text-muted-foreground">{trade.closePrice != null ? fmt(trade.closePrice, dp(trade.symbol)) : "—"}</TableCell>
                           <TableCell className="text-right font-mono font-bold text-sm">
                             {pl != null ? (
                               <span className={pl >= 0 ? "text-green-400" : "text-red-400"}>
-                                {pl >= 0 ? "+" : ""}{fmtKes(pl)} KES
+                                {pl >= 0 ? "+" : ""}{fmtKes(pl)} USD
                               </span>
                             ) : "—"}
                           </TableCell>

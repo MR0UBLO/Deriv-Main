@@ -11,21 +11,23 @@ import { format } from "date-fns";
 /* ─── PAYMENT METHODS ────────────────────────────────────────────── */
 type WMethod = { id: string; label: string; logo: string; color: string; min: number; max: number; fee: string; time: string; currency: string; type: string; sim: boolean };
 
+const USD_RATE = 130; // 1 USD = 130 KES
+
 const WMETHODS: WMethod[] = [
-  { id: "mpesa",    label: "M-PESA",         logo: "M",  color: "#00a651", min: 500,    max: 150000, fee: "Free",  time: "Up to 24hrs",  currency: "KES",  type: "mobile", sim: false },
-  { id: "airtel",   label: "Airtel Money",   logo: "A",  color: "#e40000", min: 200,    max: 100000, fee: "Free",  time: "Up to 24hrs",  currency: "KES",  type: "mobile", sim: true },
-  { id: "visa",     label: "Visa",           logo: "V",  color: "#1a1f71", min: 100,    max: 500000, fee: "1.5%",  time: "3-5 days",     currency: "USD",  type: "card",   sim: true },
-  { id: "master",   label: "Mastercard",     logo: "MC", color: "#eb001b", min: 100,    max: 500000, fee: "1.5%",  time: "3-5 days",     currency: "USD",  type: "card",   sim: true },
-  { id: "bank",     label: "Bank Transfer",  logo: "B",  color: "#2563eb", min: 1000,   max: 999999, fee: "Free",  time: "2-5 days",     currency: "KES",  type: "bank",   sim: true },
-  { id: "paypal",   label: "PayPal",         logo: "PP", color: "#003087", min: 10,     max: 100000, fee: "2%",    time: "1-3 days",     currency: "USD",  type: "ewallet",sim: true },
-  { id: "skrill",   label: "Skrill",         logo: "SK", color: "#862165", min: 10,     max: 100000, fee: "1%",    time: "1-3 days",     currency: "USD",  type: "ewallet",sim: true },
-  { id: "neteller", label: "Neteller",       logo: "NE", color: "#c89e1a", min: 10,     max: 100000, fee: "Free",  time: "Instant",      currency: "USD",  type: "ewallet",sim: true },
-  { id: "btc",      label: "Bitcoin (BTC)",  logo: "₿",  color: "#f7931a", min: 50,     max: 999999, fee: "Network fee", time: "10-60min", currency: "BTC",  type: "crypto", sim: true },
-  { id: "eth",      label: "Ethereum (ETH)", logo: "Ξ",  color: "#627eea", min: 50,     max: 999999, fee: "Network fee", time: "5-15min",  currency: "ETH",  type: "crypto", sim: true },
-  { id: "usdt",     label: "USDT (TRC20)",   logo: "T",  color: "#26a17b", min: 20,     max: 999999, fee: "Free",  time: "2-5min",       currency: "USDT", type: "crypto", sim: true },
-  { id: "usdc",     label: "USDC",           logo: "U",  color: "#2775ca", min: 20,     max: 999999, fee: "Free",  time: "2-5min",       currency: "USDC", type: "crypto", sim: true },
-  { id: "ltc",      label: "Litecoin (LTC)", logo: "Ł",  color: "#a6a9aa", min: 10,     max: 999999, fee: "Network fee", time: "5-10min",  currency: "LTC",  type: "crypto", sim: true },
-  { id: "sol",      label: "Solana (SOL)",   logo: "◎",  color: "#9945ff", min: 10,     max: 999999, fee: "Free",  time: "Under 1min",   currency: "SOL",  type: "crypto", sim: true },
+  { id: "mpesa",    label: "M-PESA",         logo: "M",  color: "#00a651", min: 10,  max: 1000, fee: "Free",       time: "Up to 24hrs", currency: "USD", type: "mobile", sim: false },
+  { id: "airtel",   label: "Airtel Money",   logo: "A",  color: "#e40000", min: 10,  max: 1000, fee: "Free",       time: "Up to 24hrs", currency: "USD", type: "mobile", sim: true },
+  { id: "visa",     label: "Visa",           logo: "V",  color: "#1a1f71", min: 10,  max: 5000, fee: "1.5%",       time: "3-5 days",    currency: "USD", type: "card",    sim: true },
+  { id: "master",   label: "Mastercard",     logo: "MC", color: "#eb001b", min: 10,  max: 5000, fee: "1.5%",       time: "3-5 days",    currency: "USD", type: "card",    sim: true },
+  { id: "bank",     label: "Bank Transfer",  logo: "B",  color: "#2563eb", min: 10,  max: 9999, fee: "Free",       time: "2-5 days",    currency: "USD", type: "bank",    sim: true },
+  { id: "paypal",   label: "PayPal",         logo: "PP", color: "#003087", min: 10,  max: 1000, fee: "2%",         time: "1-3 days",    currency: "USD", type: "ewallet", sim: true },
+  { id: "skrill",   label: "Skrill",         logo: "SK", color: "#862165", min: 10,  max: 1000, fee: "1%",         time: "1-3 days",    currency: "USD", type: "ewallet", sim: true },
+  { id: "neteller", label: "Neteller",       logo: "NE", color: "#c89e1a", min: 10,  max: 1000, fee: "Free",       time: "Instant",     currency: "USD", type: "ewallet", sim: true },
+  { id: "btc",      label: "Bitcoin (BTC)",  logo: "₿",  color: "#f7931a", min: 10,  max: 9999, fee: "Network fee",time: "10-60min",    currency: "USD", type: "crypto",  sim: true },
+  { id: "eth",      label: "Ethereum (ETH)", logo: "Ξ",  color: "#627eea", min: 10,  max: 9999, fee: "Network fee",time: "5-15min",     currency: "USD", type: "crypto",  sim: true },
+  { id: "usdt",     label: "USDT (TRC20)",   logo: "T",  color: "#26a17b", min: 10,  max: 9999, fee: "Free",       time: "2-5min",      currency: "USD", type: "crypto",  sim: true },
+  { id: "usdc",     label: "USDC",           logo: "U",  color: "#2775ca", min: 10,  max: 9999, fee: "Free",       time: "2-5min",      currency: "USD", type: "crypto",  sim: true },
+  { id: "ltc",      label: "Litecoin (LTC)", logo: "Ł",  color: "#a6a9aa", min: 10,  max: 9999, fee: "Network fee",time: "5-10min",     currency: "USD", type: "crypto",  sim: true },
+  { id: "sol",      label: "Solana (SOL)",   logo: "◎",  color: "#9945ff", min: 10,  max: 9999, fee: "Free",       time: "Under 1min",  currency: "USD", type: "crypto",  sim: true },
 ];
 
 type HistItem = { id: string; method: string; amount: number; currency: string; status: "completed"|"pending"|"cancelled"|"failed"; date: Date; txId: string };
@@ -84,12 +86,13 @@ export default function Withdraw() {
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [typeFilter, setTypeFilter] = useState("all");
 
-  const balance = wallet ? Number(wallet.balance) : 0;
+  const balanceKes = wallet ? Number(wallet.balance) : 0;
+  const balance = balanceKes / USD_RATE;
 
   const handleWithdraw = async (e: React.FormEvent) => {
     e.preventDefault();
     const num = Number(amount);
-    if (isNaN(num) || num < method.min) { toast({ title: "Invalid amount", description: `Minimum withdrawal is ${method.min} ${method.currency}`, variant: "destructive" }); return; }
+    if (isNaN(num) || num < method.min) { toast({ title: "Invalid amount", description: `Minimum withdrawal is $${method.min} USD${(method.id === "mpesa" || method.id === "airtel") ? ` (KES ${(method.min * USD_RATE).toLocaleString()})` : ""}`, variant: "destructive" }); return; }
     if (method.id === "mpesa") {
       if (!phone.startsWith("254") || phone.length < 12) { toast({ title: "Invalid phone", description: "Format: 254XXXXXXXXX", variant: "destructive" }); return; }
       if (num > balance) { toast({ title: "Insufficient balance", variant: "destructive" }); return; }
@@ -120,7 +123,7 @@ export default function Withdraw() {
           {/* Balance */}
           <div className="glass-card rounded-2xl p-5">
             <p className="text-xs text-muted-foreground uppercase tracking-wider font-semibold">Available Balance</p>
-            <p className="text-3xl font-bold font-mono mt-1">{balance.toLocaleString()} <span className="text-lg text-muted-foreground font-normal">KES</span></p>
+            <p className="text-3xl font-bold font-mono mt-1">${balance.toFixed(2)} <span className="text-lg text-muted-foreground font-normal">USD</span></p>
           </div>
 
           {/* Method type filter */}
@@ -151,7 +154,7 @@ export default function Withdraw() {
                 <div className="w-14 h-14 rounded-full bg-green-500/10 flex items-center justify-center mx-auto"><CheckCircle className="w-7 h-7 text-green-500" /></div>
                 <div>
                   <p className="font-bold text-green-500">Withdrawal Requested!</p>
-                  <p className="text-muted-foreground text-sm mt-1"><strong>{Number(amount).toLocaleString()} {method.currency}</strong> via {method.label}</p>
+                  <p className="text-muted-foreground text-sm mt-1"><strong>${Number(amount).toLocaleString()} USD</strong> via {method.label}</p>
                   <p className="text-xs text-muted-foreground mt-1">Processing: {method.time}</p>
                 </div>
                 {method.sim && <p className="text-xs bg-yellow-500/5 border border-yellow-500/20 text-yellow-400 rounded-xl px-3 py-2">Simulation mode — no real funds transferred</p>}
@@ -163,7 +166,7 @@ export default function Withdraw() {
                   <div className="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-xs text-white" style={{ backgroundColor: method.color }}>{method.logo}</div>
                   <div>
                     <p className="font-semibold text-sm">{method.label}</p>
-                    <p className="text-[10px] text-muted-foreground">Min: {method.min} {method.currency} · Fee: {method.fee}</p>
+                    <p className="text-[10px] text-muted-foreground">Min: ${method.min} USD · Fee: {method.fee}</p>
                   </div>
                 </div>
 
@@ -211,13 +214,22 @@ export default function Withdraw() {
                   {/* Amount */}
                   <div className="space-y-1.5">
                     <Label className="text-sm flex items-center justify-between">
-                      <span>Amount ({method.currency})</span>
-                      {method.id === "mpesa" && <button type="button" onClick={() => setAmount(String(Math.min(balance, method.max)))} className="text-[10px] text-primary hover:underline">Max ({balance.toLocaleString()} KES)</button>}
+                      <span>Amount (USD)</span>
+                      {method.id === "mpesa" && <button type="button" onClick={() => setAmount(String(Math.min(balance, method.max).toFixed(2)))} className="text-[10px] text-primary hover:underline">Max (${balance.toFixed(2)} USD)</button>}
                     </Label>
-                    <Input type="number" placeholder={`Minimum ${method.min}`} value={amount} onChange={e => setAmount(e.target.value)} className="h-11 bg-background font-mono text-lg" />
+                    <Input type="number" placeholder={`Minimum $${method.min}`} value={amount} onChange={e => setAmount(e.target.value)} className="h-11 bg-background font-mono text-lg" />
+                    {(method.id === "mpesa" || method.id === "airtel") && amount && Number(amount) > 0 && (
+                      <div className="bg-primary/5 border border-primary/20 rounded-lg px-3 py-2 space-y-0.5">
+                        <p className="text-xs text-muted-foreground">Equivalent: <span className="font-bold text-foreground">KES {Math.round(Number(amount) * USD_RATE).toLocaleString()}</span></p>
+                        <p className="text-[10px] text-muted-foreground">Exchange Rate: 1 USD = {USD_RATE} KES</p>
+                      </div>
+                    )}
+                    {(method.id === "mpesa" || method.id === "airtel") && (!amount || Number(amount) < 10) && (
+                      <p className="text-[10px] text-yellow-400">Minimum Withdrawal: $10 USD (KES {(10 * USD_RATE).toLocaleString()})</p>
+                    )}
                     <div className="flex gap-2 flex-wrap">
-                      {[500,1000,2000,5000].map(a => (
-                        <button type="button" key={a} onClick={() => setAmount(String(a))} className="px-3 py-1 text-xs rounded-lg border border-border hover:border-primary/40 hover:text-primary transition-colors">{a.toLocaleString()}</button>
+                      {[10, 25, 50, 100].map(a => (
+                        <button type="button" key={a} onClick={() => setAmount(String(a))} className="px-3 py-1 text-xs rounded-lg border border-border hover:border-primary/40 hover:text-primary transition-colors">${a}</button>
                       ))}
                     </div>
                   </div>
@@ -281,7 +293,7 @@ export default function Withdraw() {
                     <tr key={h.id} className="border-b border-border/40 hover:bg-muted/10 transition-colors">
                       <td className="p-3 text-xs text-muted-foreground">{format(h.date, "MMM d, yy HH:mm")}</td>
                       <td className="p-3 text-xs font-semibold">{h.method}</td>
-                      <td className="p-3 font-mono font-bold text-sm">{h.amount.toLocaleString()} <span className="text-muted-foreground font-normal text-xs">{h.currency}</span></td>
+                      <td className="p-3 font-mono font-bold text-sm">${h.amount.toLocaleString()} <span className="text-muted-foreground font-normal text-xs">USD</span></td>
                       <td className="p-3"><StatusBadge status={h.status} /></td>
                       <td className="p-3 font-mono text-xs text-muted-foreground">{h.txId}</td>
                     </tr>
@@ -296,7 +308,7 @@ export default function Withdraw() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
               {[
                 { icon: Clock, label: "Processing Time", value: method.time },
-                { icon: Banknote, label: "Minimum Amount", value: `${method.min} ${method.currency}` },
+                { icon: Banknote, label: "Minimum Amount", value: `$${method.min} USD${(method.id === "mpesa" || method.id === "airtel") ? ` (KES ${(method.min * USD_RATE).toLocaleString()})` : ""}` },
                 { icon: Phone, label: "Method", value: method.label },
                 { icon: Info, label: "Fee", value: method.fee },
               ].map(({ icon: Icon, label, value }) => (

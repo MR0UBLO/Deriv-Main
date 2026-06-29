@@ -141,7 +141,7 @@ function AccountSwitcher({ sidebarOpen }: { sidebarOpen: boolean }) {
                       <FlaskConical className="w-2.5 h-2.5" /> DEMO
                     </span>
                   </div>
-                  <p className="font-mono font-bold text-amber-300 text-sm">{demoBalance.toLocaleString("en-KE", { minimumFractionDigits: 2 })} KES</p>
+                  <p className="font-mono font-bold text-amber-300 text-sm">${demoBalance.toLocaleString("en-US", { minimumFractionDigits: 2 })} USD</p>
                   <button
                     onClick={handleRefreshDemo}
                     className="w-full flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/15 text-amber-400 hover:bg-amber-500/25 border border-amber-500/20 transition-colors"
@@ -297,9 +297,9 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                 <Wallet className={`w-3.5 h-3.5 ${isDemo ? "text-amber-400" : "text-primary"}`} />
                 <span className="text-sm font-mono font-semibold">
                   {isDemo
-                    ? `${demoBalance.toLocaleString("en-KE", { minimumFractionDigits: 2 })} KES`
+                    ? `$${demoBalance.toLocaleString("en-US", { minimumFractionDigits: 2 })} USD`
                     : wallet
-                      ? `${Number(wallet.balance).toLocaleString("en-KE", { minimumFractionDigits: 2 })} KES`
+                      ? `$${(Number(wallet.balance) / 130).toLocaleString("en-US", { minimumFractionDigits: 2 })} USD`
                       : "—"
                   }
                 </span>

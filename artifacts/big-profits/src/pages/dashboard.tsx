@@ -91,10 +91,10 @@ export default function Dashboard() {
         </div>
       ) : summary ? (
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <StatCard title="Total Balance" value={`${summary.balance.toLocaleString()} KES`} sub={`Deposited: ${summary.totalDeposited.toLocaleString()} KES`} icon={Wallet} accent="bg-primary/10 text-primary" delay={0} />
+          <StatCard title="Total Balance" value={`$${(summary.balance / 130).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USD`} sub={`Deposited: $${(summary.totalDeposited / 130).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USD`} icon={Wallet} accent="bg-primary/10 text-primary" delay={0} />
           <StatCard
             title="Total Profit / Loss"
-            value={`${summary.totalProfit >= 0 ? "+" : ""}${summary.totalProfit.toLocaleString()} KES`}
+            value={`${summary.totalProfit >= 0 ? "+" : ""}$${(Math.abs(summary.totalProfit) / 130).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USD`}
             icon={summary.totalProfit >= 0 ? ArrowUpRight : ArrowDownRight}
             accent={summary.totalProfit >= 0 ? "bg-green-500/10 text-green-500" : "bg-red-500/10 text-red-500"}
             delay={0.08}
@@ -137,7 +137,7 @@ export default function Dashboard() {
                         {trade.direction.toUpperCase()}
                       </span>
                     </TableCell>
-                    <TableCell className="font-mono text-sm">{trade.amount.toLocaleString()} KES</TableCell>
+                    <TableCell className="font-mono text-sm">${(trade.amount / 130).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USD</TableCell>
                     <TableCell>
                       <span className={`text-xs capitalize px-2 py-0.5 rounded-full ${trade.status === "open" ? "bg-blue-500/10 text-blue-400" : "text-muted-foreground"}`}>
                         {trade.status}
@@ -146,7 +146,7 @@ export default function Dashboard() {
                     <TableCell className="text-right font-mono font-bold text-sm">
                       {trade.status === "closed" && trade.profitLoss != null ? (
                         <span className={trade.profitLoss >= 0 ? "text-green-500" : "text-red-500"}>
-                          {trade.profitLoss >= 0 ? "+" : ""}{trade.profitLoss.toLocaleString()} KES
+                          {trade.profitLoss >= 0 ? "+" : ""}${(Math.abs(trade.profitLoss) / 130).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USD
                         </span>
                       ) : <span className="text-muted-foreground">—</span>}
                     </TableCell>

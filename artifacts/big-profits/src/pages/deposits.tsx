@@ -18,26 +18,28 @@ type PayMethod = {
   fee: string; time: string; currency: string; type: "mobile"|"card"|"bank"|"crypto"; sim: boolean;
 };
 
+const USD_RATE = 130; // 1 USD = 130 KES
+
 const METHODS: PayMethod[] = [
-  { id: "mpesa",    label: "M-PESA",         logo: "M",  color: "#00a651", min: 10,     max: 150000, fee: "Free",  time: "Instant",  currency: "KES", type: "mobile", sim: false },
-  { id: "airtel",   label: "Airtel Money",   logo: "A",  color: "#e40000", min: 50,     max: 100000, fee: "Free",  time: "Instant",  currency: "KES", type: "mobile", sim: true },
-  { id: "visa",     label: "Visa",           logo: "V",  color: "#1a1f71", min: 100,    max: 500000, fee: "1.5%",  time: "Instant",  currency: "USD", type: "card",   sim: true },
-  { id: "master",   label: "Mastercard",     logo: "MC", color: "#eb001b", min: 100,    max: 500000, fee: "1.5%",  time: "Instant",  currency: "USD", type: "card",   sim: true },
-  { id: "bank",     label: "Bank Transfer",  logo: "B",  color: "#2563eb", min: 500,    max: 999999, fee: "Free",  time: "1-2 days", currency: "KES", type: "bank",   sim: true },
-  { id: "paypal",   label: "PayPal",         logo: "PP", color: "#003087", min: 10,     max: 100000, fee: "2%",    time: "Instant",  currency: "USD", type: "card",   sim: true },
-  { id: "skrill",   label: "Skrill",         logo: "SK", color: "#862165", min: 10,     max: 100000, fee: "1%",    time: "Instant",  currency: "USD", type: "card",   sim: true },
-  { id: "neteller", label: "Neteller",       logo: "NE", color: "#c89e1a", min: 10,     max: 100000, fee: "Free",  time: "Instant",  currency: "USD", type: "card",   sim: true },
-  { id: "pm",       label: "Perfect Money",  logo: "PM", color: "#004f9f", min: 5,      max: 50000,  fee: "0.5%",  time: "Instant",  currency: "USD", type: "card",   sim: true },
-  { id: "btc",      label: "Bitcoin (BTC)",  logo: "₿",  color: "#f7931a", min: 10,     max: 999999, fee: "Free",  time: "10-60min", currency: "BTC", type: "crypto", sim: true },
-  { id: "eth",      label: "Ethereum (ETH)", logo: "Ξ",  color: "#627eea", min: 10,     max: 999999, fee: "Free",  time: "5-15min",  currency: "ETH", type: "crypto", sim: true },
-  { id: "usdttrc",  label: "USDT (TRC20)",   logo: "T",  color: "#26a17b", min: 10,     max: 999999, fee: "Free",  time: "2-5min",   currency: "USDT",type: "crypto", sim: true },
-  { id: "usdterc",  label: "USDT (ERC20)",   logo: "T",  color: "#26a17b", min: 10,     max: 999999, fee: "Free",  time: "5-15min",  currency: "USDT",type: "crypto", sim: true },
-  { id: "usdc",     label: "USDC",           logo: "U",  color: "#2775ca", min: 10,     max: 999999, fee: "Free",  time: "2-5min",   currency: "USDC",type: "crypto", sim: true },
-  { id: "ltc",      label: "Litecoin (LTC)", logo: "Ł",  color: "#a6a9aa", min: 10,     max: 999999, fee: "Free",  time: "5-10min",  currency: "LTC", type: "crypto", sim: true },
-  { id: "sol",      label: "Solana (SOL)",   logo: "◎",  color: "#9945ff", min: 10,     max: 999999, fee: "Free",  time: "Under 1min",currency:"SOL", type: "crypto", sim: true },
+  { id: "mpesa",    label: "M-PESA",         logo: "M",  color: "#00a651", min: 10,  max: 1000, fee: "Free",  time: "Instant",   currency: "USD", type: "mobile", sim: false },
+  { id: "airtel",   label: "Airtel Money",   logo: "A",  color: "#e40000", min: 10,  max: 1000, fee: "Free",  time: "Instant",   currency: "USD", type: "mobile", sim: true },
+  { id: "visa",     label: "Visa",           logo: "V",  color: "#1a1f71", min: 10,  max: 5000, fee: "1.5%",  time: "Instant",   currency: "USD", type: "card",   sim: true },
+  { id: "master",   label: "Mastercard",     logo: "MC", color: "#eb001b", min: 10,  max: 5000, fee: "1.5%",  time: "Instant",   currency: "USD", type: "card",   sim: true },
+  { id: "bank",     label: "Bank Transfer",  logo: "B",  color: "#2563eb", min: 10,  max: 9999, fee: "Free",  time: "1-2 days",  currency: "USD", type: "bank",   sim: true },
+  { id: "paypal",   label: "PayPal",         logo: "PP", color: "#003087", min: 10,  max: 1000, fee: "2%",    time: "Instant",   currency: "USD", type: "card",   sim: true },
+  { id: "skrill",   label: "Skrill",         logo: "SK", color: "#862165", min: 10,  max: 1000, fee: "1%",    time: "Instant",   currency: "USD", type: "card",   sim: true },
+  { id: "neteller", label: "Neteller",       logo: "NE", color: "#c89e1a", min: 10,  max: 1000, fee: "Free",  time: "Instant",   currency: "USD", type: "card",   sim: true },
+  { id: "pm",       label: "Perfect Money",  logo: "PM", color: "#004f9f", min: 10,  max: 500,  fee: "0.5%",  time: "Instant",   currency: "USD", type: "card",   sim: true },
+  { id: "btc",      label: "Bitcoin (BTC)",  logo: "₿",  color: "#f7931a", min: 10,  max: 9999, fee: "Free",  time: "10-60min",  currency: "USD", type: "crypto", sim: true },
+  { id: "eth",      label: "Ethereum (ETH)", logo: "Ξ",  color: "#627eea", min: 10,  max: 9999, fee: "Free",  time: "5-15min",   currency: "USD", type: "crypto", sim: true },
+  { id: "usdttrc",  label: "USDT (TRC20)",   logo: "T",  color: "#26a17b", min: 10,  max: 9999, fee: "Free",  time: "2-5min",    currency: "USD", type: "crypto", sim: true },
+  { id: "usdterc",  label: "USDT (ERC20)",   logo: "T",  color: "#26a17b", min: 10,  max: 9999, fee: "Free",  time: "5-15min",   currency: "USD", type: "crypto", sim: true },
+  { id: "usdc",     label: "USDC",           logo: "U",  color: "#2775ca", min: 10,  max: 9999, fee: "Free",  time: "2-5min",    currency: "USD", type: "crypto", sim: true },
+  { id: "ltc",      label: "Litecoin (LTC)", logo: "Ł",  color: "#a6a9aa", min: 10,  max: 9999, fee: "Free",  time: "5-10min",   currency: "USD", type: "crypto", sim: true },
+  { id: "sol",      label: "Solana (SOL)",   logo: "◎",  color: "#9945ff", min: 10,  max: 9999, fee: "Free",  time: "Under 1min",currency: "USD", type: "crypto", sim: true },
 ];
 
-const QUICK_AMOUNTS = [100, 500, 1000, 2500, 5000, 10000];
+const QUICK_AMOUNTS = [10, 25, 50, 100, 250, 500];
 
 type DepositState = "idle"|"pending"|"completed"|"failed";
 
@@ -102,7 +104,7 @@ export default function Deposits() {
         if (data.status === "completed") {
           stopPolling(); setDepositState("completed"); setReceipt(data.mpesaReceiptNumber || null);
           queryClient.invalidateQueries({ queryKey: getGetDepositsQueryKey() }); refetchDeposits();
-          toast({ title: "Payment confirmed!", description: `KES ${data.amount?.toLocaleString()} added to your wallet.` });
+          toast({ title: "Payment confirmed!", description: `$${(Number(data.amount) / USD_RATE).toFixed(2)} USD added to your wallet.` });
         } else if (data.status === "failed") {
           stopPolling(); setDepositState("failed");
           toast({ title: "Payment failed", description: "The M-PESA transaction was cancelled or failed.", variant: "destructive" });
@@ -120,11 +122,12 @@ export default function Deposits() {
   const handleMpesaDeposit = async (e: React.FormEvent) => {
     e.preventDefault();
     const numAmount = Number(amount);
-    if (isNaN(numAmount) || numAmount < 10) { toast({ title: "Invalid amount", description: "Minimum deposit is KES 10", variant: "destructive" }); return; }
+    if (isNaN(numAmount) || numAmount < 10) { toast({ title: "Invalid amount", description: "Minimum deposit is $10 USD (KES 1,300)", variant: "destructive" }); return; }
     if (phone.length < 12) { toast({ title: "Invalid phone", description: "Enter a valid Safaricom number", variant: "destructive" }); return; }
     setIsSending(true);
     try {
-      const res = await fetch("/api/mpesa/stkpush", { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` }, body: JSON.stringify({ phone, amount: numAmount }) });
+      const kesAmount = Math.round(numAmount * USD_RATE);
+      const res = await fetch("/api/mpesa/stkpush", { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` }, body: JSON.stringify({ phone, amount: kesAmount }) });
       const data = await res.json();
       if (!res.ok) { toast({ title: "Deposit failed", description: data.error || "Please try again.", variant: "destructive" }); return; }
       setPendingAmount(numAmount); setCheckoutRequestId(data.checkoutRequestId); setIsSimulation(data.simulation === true);
@@ -144,11 +147,11 @@ export default function Deposits() {
   const handleSimDeposit = async (e: React.FormEvent) => {
     e.preventDefault();
     const numAmount = Number(amount);
-    if (isNaN(numAmount) || numAmount < method.min) { toast({ title: "Invalid amount", description: `Minimum is ${method.min} ${method.currency}`, variant: "destructive" }); return; }
+    if (isNaN(numAmount) || numAmount < method.min) { toast({ title: "Invalid amount", description: `Minimum deposit is $${method.min} USD${(method.id === "mpesa" || method.id === "airtel") ? ` (KES ${(method.min * USD_RATE).toLocaleString()})` : ""}`, variant: "destructive" }); return; }
     setIsSending(true);
     await new Promise(r => setTimeout(r, 1500));
     setPendingAmount(numAmount); setIsSimulation(true); setDepositState("completed");
-    toast({ title: "Simulated deposit successful!", description: `${numAmount} ${method.currency} credited (simulation mode).` });
+    toast({ title: "Simulated deposit successful!", description: `$${numAmount} USD credited (simulation mode).` });
     setAmount(""); setIsSending(false);
   };
 
@@ -217,15 +220,24 @@ export default function Deposits() {
                         <p className="text-xs text-muted-foreground">07XX or 254 prefix</p>
                       </div>
                       <div className="space-y-1.5">
-                        <Label className="text-sm">Amount (KES)</Label>
-                        <Input type="number" placeholder="1000" value={amount} onChange={e => setAmount(e.target.value)} min={10} className="h-11 bg-card border-border font-mono text-lg" />
+                        <Label className="text-sm">Deposit Amount (USD)</Label>
+                        <Input type="number" placeholder="10" value={amount} onChange={e => setAmount(e.target.value)} min={10} className="h-11 bg-card border-border font-mono text-lg" />
+                        {amount && Number(amount) > 0 && (
+                          <div className="bg-green-500/5 border border-green-500/20 rounded-lg px-3 py-2 space-y-0.5">
+                            <p className="text-xs text-muted-foreground">Equivalent: <span className="font-bold text-foreground">KES {(Number(amount) * USD_RATE).toLocaleString()}</span></p>
+                            <p className="text-[10px] text-muted-foreground">Exchange Rate: 1 USD = {USD_RATE} KES</p>
+                          </div>
+                        )}
+                        {(!amount || Number(amount) < 10) && (
+                          <p className="text-[10px] text-yellow-400">Minimum Deposit: $10 USD (KES {(10 * USD_RATE).toLocaleString()})</p>
+                        )}
                         <div className="grid grid-cols-3 gap-1.5 pt-1">
                           {QUICK_AMOUNTS.map(q => (
-                            <button key={q} type="button" onClick={() => setAmount(String(q))} className={`text-xs py-1.5 rounded border transition-colors ${amount === String(q) ? "border-green-500 bg-green-500/10 text-green-500 font-semibold" : "border-border bg-card text-muted-foreground hover:border-green-500/50"}`}>{q.toLocaleString()}</button>
+                            <button key={q} type="button" onClick={() => setAmount(String(q))} className={`text-xs py-1.5 rounded border transition-colors ${amount === String(q) ? "border-green-500 bg-green-500/10 text-green-500 font-semibold" : "border-border bg-card text-muted-foreground hover:border-green-500/50"}`}>${q}</button>
                           ))}
                         </div>
                       </div>
-                      <Button type="submit" className="w-full h-11 bg-green-600 hover:bg-green-700 text-white font-semibold" disabled={isSending}>
+                      <Button type="submit" className="w-full h-11 bg-green-600 hover:bg-green-700 text-white font-semibold" disabled={isSending || !amount || Number(amount) < 10}>
                         {isSending ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" />Sending…</> : "Pay with M-PESA"}
                       </Button>
                     </form>
@@ -285,10 +297,19 @@ export default function Deposits() {
                         </div>
                       )}
                       <div className="space-y-1.5">
-                        <Label className="text-sm">Amount ({method.currency})</Label>
-                        <Input type="number" placeholder={`Min ${method.min}`} value={amount} onChange={e => setAmount(e.target.value)} className="h-11 bg-card font-mono text-lg" />
+                        <Label className="text-sm">Deposit Amount (USD)</Label>
+                        <Input type="number" placeholder={`Min $${method.min}`} value={amount} onChange={e => setAmount(e.target.value)} className="h-11 bg-card font-mono text-lg" />
+                        {(method.id === "airtel") && amount && Number(amount) > 0 && (
+                          <div className="bg-primary/5 border border-primary/20 rounded-lg px-3 py-2 space-y-0.5">
+                            <p className="text-xs text-muted-foreground">Equivalent: <span className="font-bold text-foreground">KES {(Number(amount) * USD_RATE).toLocaleString()}</span></p>
+                            <p className="text-[10px] text-muted-foreground">Exchange Rate: 1 USD = {USD_RATE} KES</p>
+                          </div>
+                        )}
+                        {(method.id === "airtel") && (!amount || Number(amount) < 10) && (
+                          <p className="text-[10px] text-yellow-400">Minimum Deposit: $10 USD (KES {(10 * USD_RATE).toLocaleString()})</p>
+                        )}
                       </div>
-                      <Button type="submit" className="w-full h-11 font-semibold text-white" style={{ backgroundColor: method.color }} disabled={isSending}>
+                      <Button type="submit" className="w-full h-11 font-semibold text-white" style={{ backgroundColor: method.color }} disabled={isSending || !amount || Number(amount) < method.min}>
                         {isSending ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" />Processing…</> : `Deposit via ${method.label}`}
                       </Button>
                     </form>
@@ -301,7 +322,7 @@ export default function Deposits() {
                 <div className="text-center space-y-5 py-4">
                   <div className="w-16 h-16 rounded-full bg-yellow-500/10 border-2 border-yellow-500/30 flex items-center justify-center mx-auto"><Smartphone className="w-7 h-7 text-yellow-500 animate-pulse" /></div>
                   <div><p className="font-semibold">Check your phone</p><p className="text-muted-foreground text-sm mt-1">STK push sent to <span className="font-mono font-medium">{phone}</span></p></div>
-                  <div className="bg-card border border-border rounded-lg p-4"><p className="text-xs text-muted-foreground">Amount</p><p className="text-2xl font-bold font-mono">KES {pendingAmount.toLocaleString()}</p></div>
+                  <div className="bg-card border border-border rounded-lg p-4 space-y-1"><p className="text-xs text-muted-foreground">Amount</p><p className="text-2xl font-bold font-mono">${pendingAmount.toLocaleString()} USD</p><p className="text-xs text-muted-foreground">≈ KES {(pendingAmount * USD_RATE).toLocaleString()}</p></div>
                   <div className="flex items-center gap-2 text-xs text-muted-foreground justify-center"><Loader2 className="w-3.5 h-3.5 animate-spin" />Waiting for confirmation…</div>
                   <button onClick={handleReset} className="text-xs text-muted-foreground hover:text-foreground underline">Cancel</button>
                 </div>
@@ -336,7 +357,7 @@ export default function Deposits() {
           <div className="grid grid-cols-3 gap-3">
             {[
               { label: "Total Deposits", value: deposits ? deposits.filter(d => d.status === "completed").length : 0, sub: "Completed" },
-              { label: "Total Amount", value: deposits ? `KES ${deposits.filter(d => d.status === "completed").reduce((a, d) => a + Number(d.amount), 0).toLocaleString()}` : "—", sub: "Deposited" },
+              { label: "Total Amount", value: deposits ? `$${(deposits.filter(d => d.status === "completed").reduce((a, d) => a + Number(d.amount), 0) / USD_RATE).toFixed(2)} USD` : "—", sub: "Deposited" },
               { label: "Pending", value: deposits ? deposits.filter(d => d.status === "pending").length : 0, sub: "In progress" },
             ].map(({ label, value, sub }) => (
               <div key={label} className="glass-card rounded-2xl p-4 text-center">
@@ -379,7 +400,7 @@ export default function Deposits() {
                     filteredDeposits.map(dep => (
                       <TableRow key={dep.id} className="border-border hover:bg-muted/20 transition-colors">
                         <TableCell className="pl-6 text-muted-foreground text-xs">{format(new Date(dep.createdAt), "MMM d, yy HH:mm")}</TableCell>
-                        <TableCell className="font-mono font-bold text-sm">{Number(dep.amount).toLocaleString()} <span className="text-muted-foreground font-normal text-xs">KES</span></TableCell>
+                        <TableCell className="font-mono font-bold text-sm">${(Number(dep.amount) / USD_RATE).toFixed(2)} <span className="text-muted-foreground font-normal text-xs">USD</span></TableCell>
                         <TableCell className="text-xs text-muted-foreground">M-PESA</TableCell>
                         <TableCell>
                           <span className={`inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full ${dep.status === "completed" ? "bg-green-500/10 text-green-500" : dep.status === "failed" ? "bg-red-500/10 text-red-500" : "bg-yellow-500/10 text-yellow-500"}`}>

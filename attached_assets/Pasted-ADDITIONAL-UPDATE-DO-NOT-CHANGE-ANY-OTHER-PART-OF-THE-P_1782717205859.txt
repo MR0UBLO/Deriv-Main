@@ -1,0 +1,109 @@
+ADDITIONAL UPDATE (DO NOT CHANGE ANY OTHER PART OF THE PROJECT)
+
+IMPORTANT:
+Only make the changes listed below. Do not modify or redesign any other part of the website.
+
+==================================================
+USD AS THE PRIMARY CURRENCY
+
+Change the entire website to use USD as the primary account currency.
+
+• Display all account balances in USD.
+• Display all trading profits and losses in USD.
+• Display deposits in USD.
+• Display withdrawals in USD.
+• Display copy trading balances in USD.
+• Display AI trading statistics in USD.
+• Display account equity in USD.
+• Display margin and free margin in USD.
+• Display all transaction histories in USD.
+• Remove KES as the default display currency throughout the website.
+
+==================================================
+USD TO KES CONVERSION
+
+Use a fixed exchange rate for simulation purposes:
+
+1 USD = 130 KES
+
+Whenever the user enters a USD deposit amount, automatically display the equivalent Kenyan Shillings underneath the input box.
+
+Example:
+
+Deposit Amount:
+10 USD
+
+Equivalent:
+KES 1,300
+
+As the user types, the KES equivalent should update automatically in real time.
+
+==================================================
+M-PESA DEPOSITS
+
+For M-PESA:
+
+• Set the minimum deposit to 10 USD.
+• There should be no deposit below 10 USD.
+• Display a message such as:
+
+"Minimum Deposit: 10 USD (KES 1,300)"
+
+When a user enters less than 10 USD:
+
+• Disable the Deposit button.
+• Show a validation warning explaining the minimum deposit requirement.
+
+==================================================
+AIRTEL MONEY DEPOSITS
+
+Apply the same rules as M-PESA.
+
+• Minimum Deposit:
+10 USD
+
+Display:
+
+Minimum Deposit:
+10 USD (KES 1,300)
+
+If the amount entered is below 10 USD:
+
+• Disable the Deposit button.
+• Display an error message indicating the minimum deposit requirement.
+
+==================================================
+DEPOSIT SCREEN
+
+Display:
+
+• Deposit Amount (USD)
+• Equivalent Amount (KES)
+• Exchange Rate:
+1 USD = 130 KES
+
+Update the conversion instantly as the user types.
+
+==================================================
+WITHDRAWALS
+
+Display withdrawal amounts in USD throughout the website.
+
+If needed for M-PESA or Airtel Money, also show the equivalent amount in KES using:
+
+1 USD = 130 KES
+
+==================================================
+FINAL REQUIREMENTS
+
+Do not modify any other feature of the project.
+
+Do not redesign the interface.
+
+Do not change the navigation.
+
+Do not change the dashboard.
+
+Do not remove any existing functionality.
+
+Only implement the currency conversion, minimum deposit rules, and the USD-based account display while preserving everything else exactly as it is.

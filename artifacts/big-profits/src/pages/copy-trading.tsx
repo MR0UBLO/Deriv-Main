@@ -89,8 +89,8 @@ function CopyDialog({ trader, onClose }: { trader: typeof TRADERS[0]; onClose: (
 
   const handleCopy = () => {
     if (!agreed) { toast({ title: "Please accept the terms", variant: "destructive" }); return; }
-    if (num < trader.minCopy) { toast({ title: `Minimum copy amount is KES ${trader.minCopy.toLocaleString()}`, variant: "destructive" }); return; }
-    toast({ title: "Copy trading activated!", description: `You are now copying ${trader.name} with KES ${num.toLocaleString()}.` });
+    if (num < trader.minCopy) { toast({ title: `Minimum copy amount is $${trader.minCopy.toLocaleString()} USD`, variant: "destructive" }); return; }
+    toast({ title: "Copy trading activated!", description: `You are now copying ${trader.name} with $${num.toLocaleString()} USD.` });
     onClose();
   };
 
@@ -125,9 +125,9 @@ function CopyDialog({ trader, onClose }: { trader: typeof TRADERS[0]; onClose: (
 
           {/* Copy amount */}
           <div className="space-y-1.5">
-            <Label className="text-sm">Copy Amount (KES)</Label>
+            <Label className="text-sm">Copy Amount (USD)</Label>
             <Input type="number" value={amount} onChange={e => setAmount(e.target.value)} className="h-11 bg-background font-mono text-lg" />
-            <p className="text-xs text-muted-foreground">Min: KES {trader.minCopy.toLocaleString()} · Max: KES {trader.maxCopy.toLocaleString()}</p>
+            <p className="text-xs text-muted-foreground">Min: ${trader.minCopy.toLocaleString()} USD · Max: ${trader.maxCopy.toLocaleString()} USD</p>
           </div>
 
           {/* Risk % */}
@@ -169,7 +169,7 @@ function CopyDialog({ trader, onClose }: { trader: typeof TRADERS[0]; onClose: (
           <div className="bg-primary/5 border border-primary/20 rounded-xl p-4">
             <p className="text-xs font-semibold text-primary mb-2">Estimated Monthly Performance</p>
             <div className="grid grid-cols-3 gap-3 text-center">
-              <div><p className="text-lg font-bold text-green-400">+{(num * trader.monthlyRoi / 100).toFixed(0)}</p><p className="text-[10px] text-muted-foreground">Est. Profit (KES)</p></div>
+              <div><p className="text-lg font-bold text-green-400">+${(num * trader.monthlyRoi / 100).toFixed(0)}</p><p className="text-[10px] text-muted-foreground">Est. Profit (USD)</p></div>
               <div><p className="text-lg font-bold">{trader.monthlyRoi}%</p><p className="text-[10px] text-muted-foreground">Monthly ROI</p></div>
               <div><p className="text-lg font-bold text-red-400">-{trader.drawdown}%</p><p className="text-[10px] text-muted-foreground">Max Drawdown</p></div>
             </div>
