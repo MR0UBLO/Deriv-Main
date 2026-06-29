@@ -13,6 +13,7 @@ import Markets from "@/pages/markets";
 import AiSignals from "@/pages/ai-signals";
 import Leaderboard from "@/pages/leaderboard";
 import CopyTrading from "@/pages/copy-trading";
+import AutoTrading from "@/pages/auto-trading";
 import Deposits from "@/pages/deposits";
 import Withdraw from "@/pages/withdraw";
 import Admin from "@/pages/admin";
@@ -50,6 +51,7 @@ function Router() {
       <Route path="/ai-signals"><ProtectedRoute component={AiSignals} /></Route>
       <Route path="/leaderboard"><ProtectedRoute component={Leaderboard} /></Route>
       <Route path="/copy-trading"><ProtectedRoute component={CopyTrading} /></Route>
+      <Route path="/auto-trading"><ProtectedRoute component={AutoTrading} /></Route>
       <Route path="/deposits"><ProtectedRoute component={Deposits} /></Route>
       <Route path="/withdraw"><ProtectedRoute component={Withdraw} /></Route>
       <Route path="/admin"><ProtectedRoute component={Admin} /></Route>

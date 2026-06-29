@@ -9,7 +9,7 @@ import {
   LayoutDashboard, LineChart, BarChart2, Bot, Wallet,
   ArrowDownToLine, ArrowUpFromLine, Trophy, Settings,
   HelpCircle, Users, LogOut, TrendingUp, Menu, X,
-  Bell, ChevronDown, Shield, RefreshCw, FlaskConical,
+  Bell, ChevronDown, Shield, RefreshCw, FlaskConical, Cpu,
 } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { getGetWalletQueryKey } from "@workspace/api-client-react";
@@ -20,6 +20,7 @@ const NAV_ITEMS_REAL = [
   { href: "/markets", label: "Markets", icon: BarChart2 },
   { href: "/ai-signals", label: "AI Signals", icon: Bot },
   { href: "/copy-trading", label: "Copy Trading", icon: Users },
+  { href: "/auto-trading", label: "Auto Trading", icon: Cpu },
   { href: "/deposits", label: "Deposit", icon: ArrowDownToLine },
   { href: "/withdraw", label: "Withdraw", icon: ArrowUpFromLine },
   { href: "/leaderboard", label: "Leaderboard", icon: Trophy },
@@ -30,6 +31,7 @@ const NAV_ITEMS_DEMO = [
   { href: "/trade", label: "Trade", icon: LineChart },
   { href: "/markets", label: "Markets", icon: BarChart2 },
   { href: "/ai-signals", label: "AI Signals", icon: Bot },
+  { href: "/auto-trading", label: "Auto Trading", icon: Cpu },
   { href: "/leaderboard", label: "Leaderboard", icon: Trophy },
 ];
 

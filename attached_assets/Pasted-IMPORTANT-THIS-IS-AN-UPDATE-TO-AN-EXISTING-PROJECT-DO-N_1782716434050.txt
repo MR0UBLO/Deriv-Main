@@ -1,0 +1,281 @@
+IMPORTANT — THIS IS AN UPDATE TO AN EXISTING PROJECT.
+
+DO NOT rebuild, redesign, or restructure my website.
+
+DO NOT change the homepage.
+DO NOT change the navigation.
+DO NOT change the authentication system.
+DO NOT change the dashboard layout.
+DO NOT change the admin panel.
+DO NOT modify any feature that is already working.
+DO NOT rename files unnecessarily.
+DO NOT remove any existing functionality.
+
+ONLY make the adjustments listed below. Everything else must remain exactly as it is.
+
+==================================================
+1. REAL ACCOUNT → COPY TRADING
+==================================================
+
+Upgrade ONLY the Copy Trading section into a premium broker-style experience.
+
+Add:
+
+• Modern responsive UI.
+• Search traders.
+• Filter traders.
+• Sort traders.
+• Professional trader cards.
+• 100+ generated SIMULATED Kenyan trader profiles.
+• Realistic Kenyan names.
+• Profile photos/avatars.
+• Verification badges.
+• Risk level.
+• Win rate.
+• Monthly ROI.
+• Overall ROI.
+• Maximum drawdown.
+• Number of followers.
+• Assets traded.
+• Average trade duration.
+• Performance charts.
+• Equity charts.
+• Recent activity.
+• Simulated deposits.
+• Simulated withdrawals.
+• Simulated profits.
+• Copy fee.
+• Profit sharing percentage.
+• Last active status.
+
+When a trader is clicked, open a premium profile page showing:
+
+• Performance history.
+• Monthly statistics.
+• Trading history.
+• Portfolio allocation.
+• Risk analysis.
+• Historical equity curve.
+• Recent simulated trades.
+• Followers.
+• Assets traded.
+• Monthly profit graph.
+
+When the user clicks "Copy Trade", open a professional dialog showing:
+
+• Minimum copy amount.
+• Maximum copy amount.
+• Copy trading fee.
+• Performance fee.
+• Management fee.
+• Overnight fee.
+• Spread information.
+• Estimated monthly performance.
+• Risk disclosure.
+• Terms & Conditions.
+• Copy trading agreement.
+
+Allow users to configure:
+
+• Copy amount.
+• Risk percentage.
+• Fixed lot size.
+• Proportional lot size.
+• Maximum drawdown protection.
+• Pause copying.
+• Stop copying.
+• Automatic reinvestment.
+
+Use clearly generated SIMULATED data for all trader names, balances, profits, withdrawals, and statistics.
+
+==================================================
+2. REAL ACCOUNT → AI SIGNALS
+==================================================
+
+Upgrade ONLY the AI Signals section.
+
+Create a premium AI Signals dashboard.
+
+Support:
+
+• Forex
+• Crypto
+• Stocks
+• Commodities
+• Indices
+
+Support these timeframes:
+
+• M1
+• M5
+• M15
+• M30
+• H1
+• H4
+• Daily
+• Weekly
+
+Each signal should display:
+
+• Buy/Sell
+• Entry price
+• Stop Loss
+• Take Profit 1
+• Take Profit 2
+• Take Profit 3
+• Confidence score
+• Risk level
+• Trend direction
+• Technical summary
+• Signal timestamp
+• Estimated trade duration
+
+Add:
+
+• Signal history
+• Signal performance
+• Charts
+• Notifications
+• Search
+• Filters
+• Favorites
+
+Generate all signals from the platform's simulated market engine. Clearly indicate they are simulated and do not display or imply guaranteed profits or guaranteed win rates.
+
+==================================================
+3. AUTO TRADING
+==================================================
+
+Add an Auto Trading section inside BOTH:
+
+• Demo Account
+• Real Account
+
+Features:
+
+• Enable/Disable AI Trading
+• Strategy selection
+• Risk percentage
+• Position size
+• Daily profit target
+• Daily loss limit
+• Maximum simultaneous trades
+• Stop Loss
+• Take Profit
+• Trailing Stop
+• Break-even
+• Trading schedule
+• Emergency stop
+• Manual override
+
+Dashboard should display:
+
+• Active trades
+• Closed trades
+• Trade history
+• Daily statistics
+• Weekly statistics
+• Monthly statistics
+• Equity chart
+• Profit chart
+• Balance chart
+• Trading journal
+
+The AI should execute and manage simulated trades based on the platform's simulated market engine and the user's selected risk settings.
+
+==================================================
+4. DEPOSIT PAGE
+==================================================
+
+Upgrade ONLY the Deposit page.
+
+Keep the existing M-PESA functionality unchanged.
+
+Add support for these payment methods:
+
+• M-PESA
+• Visa
+• Mastercard
+• Bank Transfer
+• Airtel Money
+• PayPal
+• Skrill
+• Neteller
+• Perfect Money
+• Bitcoin (BTC)
+• Ethereum (ETH)
+• USDT (TRC20)
+• USDT (ERC20)
+• USDC
+• Litecoin (LTC)
+• Solana (SOL)
+
+Display:
+
+• Professional payment method cards
+• Deposit limits
+• Processing time
+• Fees
+• Currency selector
+• Transaction history
+• Transaction status
+• Search
+• Filters
+• Downloadable PDF receipts
+• Notifications
+
+If payment gateway credentials are not configured, clearly indicate that the payment method is operating in Simulation Mode.
+
+==================================================
+5. WITHDRAWAL PAGE
+==================================================
+
+Upgrade ONLY the Withdrawal page.
+
+Keep the existing functionality unchanged.
+
+Support:
+
+• M-PESA
+• Visa
+• Mastercard
+• Bank Transfer
+• Airtel Money
+• PayPal
+• Skrill
+• Neteller
+• Bitcoin
+• Ethereum
+• USDT
+• USDC
+• Litecoin
+• Solana
+
+Display:
+
+• Withdrawal history
+• Pending
+• Completed
+• Cancelled
+• Failed
+• Transaction IDs
+• Processing time
+• Fees
+• Limits
+• Search
+• Filters
+• Downloadable PDF receipts
+• Notifications
+
+If payment gateway credentials are not configured, clearly indicate that withdrawals are operating in Simulation Mode.
+
+==================================================
+FINAL REQUIREMENTS
+==================================================
+
+• This is ONLY an update to the existing project.
+• Preserve all existing functionality, styling, colors, responsiveness, animations, navigation, authentication, dashboard layout, and admin features.
+• Do not redesign pages outside the specified sections.
+• Do not remove or break any existing functionality.
+• Integrate all new features seamlessly so they match the current design and architecture of the project.
+• Ensure all newly added simulated data is clearly identified in the code and UI as simulation data where appropriate.
